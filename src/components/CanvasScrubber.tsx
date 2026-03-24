@@ -20,18 +20,17 @@ export default function CanvasScrubber() {
   useEffect(() => {
     // Preload images
     const loadImages = async () => {
-      const loadedImages: HTMLImageElement[] = [];
-      // We know there are 240 frames
+      const promises = [];
       for (let i = 1; i <= 240; i++) {
         const img = new Image();
         const paddedIndex = i.toString().padStart(3, "0");
         img.src = `/nothing-phone-showcase/images/ezgif-frame-${paddedIndex}.jpg`;
-        await new Promise((resolve) => {
-          img.onload = resolve;
-          img.onerror = resolve; // Continue on error to prevent blocking
-        });
-        loadedImages.push(img);
+        promises.push(new Promise<HTMLImageElement>((resolve) => {
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(img); // Continue on error to prevent blocking
+        }));
       }
+      const loadedImages = await Promise.all(promises);
       setImages(loadedImages);
       setLoaded(true);
     };
