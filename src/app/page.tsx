@@ -4,6 +4,8 @@ import Lenis from "lenis";
 import CanvasScrubber from "@/components/CanvasScrubber";
 import ScrollStory from "@/components/ScrollStory";
 import Navbar from "@/components/Navbar";
+import DesignSection from "@/components/DesignSection";
+import SpecsSection from "@/components/SpecsSection";
 
 export default function Home() {
   useEffect(() => {
@@ -35,6 +37,8 @@ export default function Home() {
         <CanvasScrubber />
         <ScrollStory />
       </div>
+      <DesignSection />
+      <SpecsSection />
     </main>
   );
 }
