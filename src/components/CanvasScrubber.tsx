@@ -25,7 +25,7 @@ export default function CanvasScrubber() {
       for (let i = 1; i <= 240; i++) {
         const img = new Image();
         const paddedIndex = i.toString().padStart(3, "0");
-        img.src = `/images/ezgif-frame-${paddedIndex}.jpg`;
+        img.src = `/nothing-phone-showcase/images/ezgif-frame-${paddedIndex}.jpg`;
         await new Promise((resolve) => {
           img.onload = resolve;
           img.onerror = resolve; // Continue on error to prevent blocking
